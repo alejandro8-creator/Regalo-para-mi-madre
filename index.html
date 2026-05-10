@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Corazón Vibrante</title>
+</head>
+<body>
+    <div class="heart">
+        <audio id="song" src="KAROL G - Milagros (Letra).mp3" autoplay preload="auto"></audio>
+        <p>Te hago este corazón que jamás dejará de latir, así como mi amor hacia ti. Gracias por ser mi madre, mi fuerza y mi abrazo eterno. Te quiero con todo mi corazón. ¡Feliz Día de las Madres!. ❤️✨</p>
+    </div>
+    <button id="playButton" class="play-button">Haz clic para reproducir la canción</button>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.3.1/dist/confetti.browser.min.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const song = document.getElementById('song');
+        const playButton = document.getElementById('playButton');
+
+        const tryPlay = () => {
+            if (!song) return;
+            song.play().then(() => {
+                if (playButton) {
+                    playButton.classList.remove('visible');
+                }
+            }).catch(() => {
+                if (playButton) {
+                    playButton.classList.add('visible');
+                }
+                console.warn('El navegador bloqueó la reproducción automática. Haz clic en la página para activarla.');
+            });
+        };
+
+        tryPlay();
+
+        if (playButton) {
+            playButton.addEventListener('click', () => {
+                tryPlay();
+            });
+        }
+
+        document.body.addEventListener('click', () => {
+            if (song && song.paused) {
+                tryPlay();
+            }
+        });
+
+        setInterval(() => {
+            confetti({
+                particleCount: 100,
+                spread: 60,
+                origin: { x: 0.5, y: 0.5 }
+            });
+        }, 2000);
+    });
+</script>
+</body>
+</html>
